@@ -26,7 +26,7 @@ function escapeHtml(str) {
   }[c]));
 }
 
-const STORAGE_KEY = 'sriji_gmb_db_v1';
+const STORAGE_KEY = 'sriji_gmb_db_v2';
 let staticMode = false;
 
 function computeSummary(db) {
@@ -100,6 +100,7 @@ async function handleStaticApi(url, options = {}) {
     return { directory: dir, summary: saveStaticDb(db).summary };
   }
   if (url === '/api/reviews' && method === 'POST') {
+    const replyText = String(body.reply || '').trim();
     const review = {
       id: `rev-${Date.now().toString(36)}`,
       platform: body.platform || 'Google',
@@ -107,8 +108,10 @@ async function handleStaticApi(url, options = {}) {
       rating: Number(body.rating || 5),
       date: body.date || new Date().toISOString().slice(0, 10),
       comment: String(body.comment || '').trim(),
-      reply: '',
+      reply: replyText,
       replied: false,
+      authorized: false,
+      approvalStatus: replyText ? 'awaiting_approval' : 'draft',
     };
     db.reviews.unshift(review);
     return { review, summary: saveStaticDb(db).summary };
@@ -118,7 +121,15 @@ async function handleStaticApi(url, options = {}) {
     const rev = db.reviews.find((r) => r.id === decodeURIComponent(revMatch[1]));
     if (rev && typeof body.reply === 'string') {
       rev.reply = body.reply.trim();
-      rev.replied = rev.reply.length > 0;
+      rev.authorized = false;
+      rev.replied = false;
+      rev.approvalStatus = rev.reply ? 'awaiting_approval' : 'draft';
+    }
+    if (rev && typeof body.authorized === 'boolean') {
+      if (body.authorized && !rev.reply) throw new Error('Draft a reply before authorizing it.');
+      rev.authorized = body.authorized;
+      rev.replied = body.authorized;
+      rev.approvalStatus = body.authorized ? 'authorized' : rev.reply ? 'awaiting_approval' : 'draft';
     }
     return { review: rev, summary: saveStaticDb(db).summary };
   }
@@ -132,8 +143,10 @@ async function handleStaticApi(url, options = {}) {
       id: `post-${Date.now().toString(36)}`,
       title: String(body.title || '').trim(),
       type: body.type || "What's New",
-      status: 'draft',
+      status: 'awaiting_approval',
+      authorized: false,
       scheduledDate: body.scheduledDate || new Date().toISOString().slice(0, 10),
+      image: String(body.image || '').trim(),
       caption: String(body.caption || '').trim(),
     };
     db.posts.unshift(post);
@@ -142,7 +155,17 @@ async function handleStaticApi(url, options = {}) {
   const postMatch = url.match(/^\/api\/posts\/([^/]+)$/);
   if (postMatch && method === 'PATCH') {
     const post = db.posts.find((p) => p.id === decodeURIComponent(postMatch[1]));
-    if (post && body.status) post.status = body.status;
+    if (post && typeof body.authorized === 'boolean') {
+      post.authorized = body.authorized;
+      if (body.authorized && post.status === 'awaiting_approval') post.status = 'scheduled';
+      if (!body.authorized && post.status === 'published') post.status = 'awaiting_approval';
+    }
+    if (post && body.status) {
+      if (body.status === 'published' && !post.authorized) {
+        throw new Error('Explicit authorization is required before publishing a post.');
+      }
+      post.status = body.status;
+    }
     return { post, summary: saveStaticDb(db).summary };
   }
   if (postMatch && method === 'DELETE') {
@@ -606,8 +629,10 @@ function updateWhatsAppTemplate() {
 function renderReviews() {
   updateWhatsAppTemplate();
   document.getElementById('reviews-list').innerHTML = state.reviews
-    .map(
-      (r) => `
+    .map((r) => {
+      const status = r.authorized ? 'authorized' : r.reply ? 'awaiting_approval' : 'needs_fix';
+      const label = r.authorized ? 'Authorized ✓' : r.reply ? 'Awaiting Approval' : 'Needs Reply';
+      return `
       <div class="review-card">
         <div class="review-head">
           <div>
@@ -616,17 +641,34 @@ function renderReviews() {
             <span class="stars" style="margin-left:6px">${'★'.repeat(Math.round(r.rating))} ${r.rating}/5</span>
           </div>
           <div style="display:flex;gap:8px;align-items:center">
-            <span class="badge ${r.replied ? 'synced' : 'needs_fix'}">${r.replied ? 'Replied' : 'Needs Reply'}</span>
+            <span class="badge ${status}">${label}</span>
             <button class="btn btn-ghost btn-sm rev-del" data-id="${escapeHtml(r.id)}">Delete</button>
           </div>
         </div>
         <div class="muted" style="margin:0">${escapeHtml(r.comment || 'No comment text saved.')}</div>
         <div class="reply-box">
           <input type="text" class="reply-input" data-id="${escapeHtml(r.id)}" value="${escapeHtml(r.reply)}" placeholder="Draft reply: Thank you for visiting Sri Ji Emporium, Vrindavan..." />
-          <button class="btn btn-primary btn-sm reply-save" data-id="${escapeHtml(r.id)}">Save Reply</button>
+          <button class="btn btn-ghost btn-sm reply-save" data-id="${escapeHtml(r.id)}">Save Draft</button>
         </div>
-      </div>`
-    )
+        ${
+          r.reply
+            ? `<div class="reply-preview">
+                <strong>Public Reply Preview — Sri Ji Emporium (Owner)</strong>
+                ${escapeHtml(r.reply)}
+              </div>
+              <div class="auth-bar ${r.authorized ? 'approved' : ''}">
+                <span>${r.authorized ? 'Authorized for posting on Google Maps.' : 'Not posted yet — requires your authorization before replying.'}</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button class="btn btn-ghost btn-sm rev-copy-reply" data-reply="${escapeHtml(r.reply)}">Copy Reply</button>
+                  <button class="btn ${r.authorized ? 'btn-ghost' : 'btn-primary'} btn-sm rev-auth" data-id="${escapeHtml(r.id)}" data-next="${!r.authorized}">
+                    ${r.authorized ? 'Revoke Approval' : 'Authorize Reply'}
+                  </button>
+                </div>
+              </div>`
+            : ''
+        }
+      </div>`;
+    })
     .join('');
 
   document.querySelectorAll('.reply-save').forEach((btn) => {
@@ -642,7 +684,32 @@ function renderReviews() {
       state.summary = data.summary;
       renderReviews();
       renderSummary();
-      toast('Reply saved');
+      toast('Reply draft saved — awaiting your authorization');
+    });
+  });
+
+  document.querySelectorAll('.rev-auth').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      const next = btn.dataset.next === 'true';
+      if (next && !window.confirm('Authorize this reply for Sri Ji Emporium?')) return;
+      const data = await api(`/api/reviews/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ authorized: next }),
+      });
+      const target = state.reviews.find((r) => r.id === id);
+      if (target) Object.assign(target, data.review);
+      state.summary = data.summary;
+      renderReviews();
+      renderSummary();
+      toast(next ? 'Review reply authorized!' : 'Approval revoked');
+    });
+  });
+
+  document.querySelectorAll('.rev-copy-reply').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(btn.dataset.reply);
+      toast('Reply copied!');
     });
   });
 
@@ -668,33 +735,99 @@ function renderContent() {
           <div>
             <strong>${escapeHtml(p.title)}</strong>
             <span class="badge" style="margin-left:6px">${escapeHtml(p.type)}</span>
+            <span class="badge ${p.authorized ? 'authorized' : 'awaiting_approval'}" style="margin-left:4px">
+              ${p.authorized ? 'Authorized' : 'Awaiting Approval'}
+            </span>
           </div>
           <div style="display:flex;gap:6px;align-items:center">
             <select class="post-status" data-id="${escapeHtml(p.id)}" style="width:auto;padding:4px 8px;font-size:12px">
+              <option value="awaiting_approval" ${p.status === 'awaiting_approval' ? 'selected' : ''}>Awaiting Approval</option>
               <option value="draft" ${p.status === 'draft' ? 'selected' : ''}>Draft</option>
               <option value="scheduled" ${p.status === 'scheduled' ? 'selected' : ''}>Scheduled</option>
-              <option value="published" ${p.status === 'published' ? 'selected' : ''}>Published</option>
+              <option value="published" ${p.status === 'published' ? 'selected' : ''} ${!p.authorized ? 'disabled' : ''}>Published</option>
             </select>
             <button class="btn btn-ghost btn-sm post-copy" data-caption="${escapeHtml(p.caption)}">Copy</button>
             <button class="btn btn-ghost btn-sm post-del" data-id="${escapeHtml(p.id)}">✕</button>
           </div>
         </div>
-        <div class="audit-desc">${escapeHtml(p.scheduledDate)} · ${escapeHtml(p.caption)}</div>
+
+        <div class="gmb-post-preview">
+          ${
+            p.image
+              ? `<div class="gmb-post-media">
+                  <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" />
+                  ${
+                    p.bannerTitle
+                      ? `<div class="gmb-post-overlay">
+                          <small>Sri Ji Emporium · Vrindavan</small>
+                          <strong>${escapeHtml(p.bannerTitle)}</strong>
+                          <span>${escapeHtml(p.bannerSubtitle || '')}</span>
+                        </div>`
+                      : ''
+                  }
+                </div>`
+              : ''
+          }
+          <div class="gmb-post-body">
+            <div class="gmb-post-brand">
+              <div class="gmb-post-avatar">SJ</div>
+              <div>
+                <strong style="font-size:13px">${escapeHtml(state.profile.name)}</strong>
+                <div class="audit-desc" style="margin:0">${escapeHtml(p.scheduledDate)} · Google Update Preview</div>
+              </div>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink)">${escapeHtml(p.caption)}</div>
+            <div class="gmb-post-cta-row">
+              <span class="chip chip-gold">Call: ${escapeHtml(state.profile.phone)}</span>
+              <span class="chip">Directions: Vrindavan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-bar ${p.authorized ? 'approved' : ''}">
+          <span>${p.authorized ? 'Authorized — ready to publish on Google Business Profile.' : 'Authorization required before posting to Google.'}</span>
+          <button class="btn ${p.authorized ? 'btn-ghost' : 'btn-primary'} btn-sm post-auth" data-id="${escapeHtml(p.id)}" data-next="${!p.authorized}">
+            ${p.authorized ? 'Revoke Authorization' : 'Authorize & Approve Post'}
+          </button>
+        </div>
       </div>`
     )
     .join('');
 
+  document.querySelectorAll('.post-auth').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      const next = btn.dataset.next === 'true';
+      if (next && !window.confirm('Authorize this post for Sri Ji Emporium on Google Business Profile?')) return;
+      const data = await api(`/api/posts/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ authorized: next }),
+      });
+      const target = state.posts.find((p) => p.id === id);
+      if (target) Object.assign(target, data.post);
+      state.summary = data.summary;
+      renderContent();
+      renderSummary();
+      toast(next ? 'Post authorized!' : 'Authorization revoked');
+    });
+  });
+
   document.querySelectorAll('.post-status').forEach((sel) => {
     sel.addEventListener('change', async (e) => {
-      const data = await api(`/api/posts/${encodeURIComponent(e.target.dataset.id)}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ status: e.target.value }),
-      });
-      const target = state.posts.find((p) => p.id === e.target.dataset.id);
-      if (target) target.status = data.post.status;
-      state.summary = data.summary;
-      renderSummary();
-      toast('Post status updated');
+      try {
+        const data = await api(`/api/posts/${encodeURIComponent(e.target.dataset.id)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: e.target.value }),
+        });
+        const target = state.posts.find((p) => p.id === e.target.dataset.id);
+        if (target) target.status = data.post.status;
+        state.summary = data.summary;
+        renderSummary();
+        toast('Post status updated');
+      } catch (err) {
+        toast(err.message);
+        renderContent();
+      }
     });
   });
 
