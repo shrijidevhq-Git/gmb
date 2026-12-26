@@ -15,6 +15,8 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
   '.ico': 'image/x-icon',
 };
 
@@ -190,6 +192,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: 'Author and rating are required' });
       }
       const db = readDb();
+      const replyText = String(body.reply || '').trim();
       const review = {
         id: `rev-${crypto.randomBytes(4).toString('hex')}`,
         platform: body.platform || 'Google',
@@ -197,8 +200,10 @@ const server = http.createServer(async (req, res) => {
         rating: Math.max(1, Math.min(5, Number(body.rating))),
         date: body.date || new Date().toISOString().slice(0, 10),
         comment: String(body.comment || '').trim(),
-        reply: String(body.reply || '').trim(),
-        replied: Boolean(body.reply),
+        reply: replyText,
+        replied: false,
+        authorized: false,
+        approvalStatus: replyText ? 'awaiting_approval' : 'draft',
       };
       db.reviews.unshift(review);
       writeDb(db);
@@ -213,9 +218,18 @@ const server = http.createServer(async (req, res) => {
       if (!rev) return sendJson(res, 404, { error: 'Review not found' });
       if (typeof body.reply === 'string') {
         rev.reply = body.reply.trim();
-        rev.replied = rev.reply.length > 0;
+        rev.authorized = false;
+        rev.replied = false;
+        rev.approvalStatus = rev.reply ? 'awaiting_approval' : 'draft';
       }
-      if (typeof body.replied === 'boolean') rev.replied = body.replied;
+      if (typeof body.authorized === 'boolean') {
+        if (body.authorized && !rev.reply) {
+          return sendJson(res, 400, { error: 'Draft a reply before authorizing it.' });
+        }
+        rev.authorized = body.authorized;
+        rev.replied = body.authorized;
+        rev.approvalStatus = body.authorized ? 'authorized' : rev.reply ? 'awaiting_approval' : 'draft';
+      }
       if (typeof body.comment === 'string') rev.comment = body.comment.trim();
       writeDb(db);
       return sendJson(res, 200, { review: rev, summary: computeSummary(db) });
@@ -240,8 +254,10 @@ const server = http.createServer(async (req, res) => {
         id: `post-${crypto.randomBytes(4).toString('hex')}`,
         title: String(body.title).trim(),
         type: body.type || "What's New",
-        status: ['draft', 'scheduled', 'published'].includes(body.status) ? body.status : 'draft',
+        status: 'awaiting_approval',
+        authorized: false,
         scheduledDate: body.scheduledDate || new Date().toISOString().slice(0, 10),
+        image: String(body.image || '').trim(),
         caption: String(body.caption).trim(),
       };
       db.posts.unshift(post);
@@ -255,7 +271,21 @@ const server = http.createServer(async (req, res) => {
       const db = readDb();
       const post = db.posts.find((p) => p.id === decodeURIComponent(postMatch[1]));
       if (!post) return sendJson(res, 404, { error: 'Post not found' });
-      if (['draft', 'scheduled', 'published'].includes(body.status)) post.status = body.status;
+      if (typeof body.authorized === 'boolean') {
+        post.authorized = body.authorized;
+        if (body.authorized && post.status === 'awaiting_approval') {
+          post.status = 'scheduled';
+        }
+        if (!body.authorized && post.status === 'published') {
+          post.status = 'awaiting_approval';
+        }
+      }
+      if (['draft', 'awaiting_approval', 'scheduled', 'published'].includes(body.status)) {
+        if (body.status === 'published' && !post.authorized) {
+          return sendJson(res, 400, { error: 'Explicit authorization is required before publishing a post.' });
+        }
+        post.status = body.status;
+      }
       writeDb(db);
       return sendJson(res, 200, { post, summary: computeSummary(db) });
     }
