@@ -1,0 +1,362 @@
+{
+  "profile": {
+    "name": "Sri Ji Emporium",
+    "primaryCategory": "Jewelry store",
+    "secondaryCategories": [
+      "Costume jewelry shop",
+      "Fashion accessories store",
+      "Gift shop"
+    ],
+    "phone": "+91 99979 47888",
+    "whatsapp": "919997947888",
+    "address": {
+      "street": "Atkhamba Bazar, Balliganj, Near Bankebihari Loi Bazar Path, Gotam Nagar",
+      "city": "Vrindavan",
+      "state": "Uttar Pradesh",
+      "pincode": "281121",
+      "country": "India",
+      "plusCode": "HMJV+788"
+    },
+    "website": "",
+    "youtube": "https://m.youtube.com/@mayankagrawal627",
+    "reviewLink": "",
+    "description": "Sri Ji Emporium is a trusted jewelry store in Vrindavan near Bankebihari Loi Bazar Path and Atkhamba Balliganj, offering an extensive collection of artificial jewellery, imitation bridal and festive sets, bangles, earrings, necklaces, and traditional accessories. Visit us in Gotam Nagar, Vrindavan (Mon–Tue & Thu–Sun, 10:00 AM – 8:30 PM; Closed Wednesdays) for quality designs at affordable prices.",
+    "hours": [
+      {
+        "day": "Monday",
+        "open": "10:00",
+        "close": "20:30",
+        "closed": false
+      },
+      {
+        "day": "Tuesday",
+        "open": "10:00",
+        "close": "20:30",
+        "closed": false
+      },
+      {
+        "day": "Wednesday",
+        "open": "",
+        "close": "",
+        "closed": true
+      },
+      {
+        "day": "Thursday",
+        "open": "10:00",
+        "close": "20:30",
+        "closed": false
+      },
+      {
+        "day": "Friday",
+        "open": "10:00",
+        "close": "20:30",
+        "closed": false
+      },
+      {
+        "day": "Saturday",
+        "open": "10:00",
+        "close": "20:30",
+        "closed": false
+      },
+      {
+        "day": "Sunday",
+        "open": "10:00",
+        "close": "20:30",
+        "closed": false
+      }
+    ],
+    "attributes": [
+      "In-store shopping",
+      "Cash accepted",
+      "UPI accepted",
+      "Wheelchair accessible entrance"
+    ]
+  },
+  "directories": [
+    {
+      "id": "gmb",
+      "platform": "Google Business Profile",
+      "url": "https://maps.google.com/?q=Sri+Ji+Emporium+Vrindavan",
+      "listedName": "Sri Ji Emporium",
+      "listedCategory": "Jewelry store",
+      "listedAddress": "HMJV+788, Bankebihari Loi - Bazar Path, Gotam Nagar, Vrindavan, UP",
+      "listedPhone": "+91 99979 47888",
+      "listedWednesday": "Open 4:00 PM – 8:00 PM",
+      "rating": "4.0",
+      "reviewCount": 1,
+      "status": "needs_fix",
+      "issues": [
+        "Wednesday shows 4:00 PM – 8:00 PM instead of Closed",
+        "Address uses Plus Code (HMJV+788) instead of clean street address",
+        "Only 1 customer review — well below local competitors",
+        "No website URL linked on profile"
+      ]
+    },
+    {
+      "id": "justdial",
+      "platform": "Justdial",
+      "url": "https://www.justdial.com/Vrindavan/Sri-Ji-Emporium-Gn-Bazar/9999PX565-X565-231108172625-L9W2_BZDET/reviews",
+      "listedName": "Sri Ji Emporium",
+      "listedCategory": "Readymade Garment Retailers",
+      "listedAddress": "C/O Sri Ji Emporium, Atkhamba Bazar, Balliganj, Gn Bazar, Vrindavan - 281121",
+      "listedPhone": "+91 99979 47888",
+      "listedWednesday": "Closed",
+      "rating": "4.6",
+      "reviewCount": 1,
+      "status": "needs_fix",
+      "issues": [
+        "Wrong category: listed as Readymade Garment Retailers instead of Jewellery",
+        "Address says 'C/O Sri Ji Emporium' with Gn Bazar locality wording"
+      ]
+    },
+    {
+      "id": "idbf",
+      "platform": "IDBF Directory",
+      "url": "https://vrindavan.idbf.in/440747/jewelry-store-in-vrindavan-sri-ji-emporium",
+      "listedName": "Jewelry Store In Vrindavan | Sri Ji Emporium",
+      "listedCategory": "Jewellers",
+      "listedAddress": "Atkhamba Balliganj, Raman Reiti, Vrindavan - 281121",
+      "listedPhone": "Missing",
+      "listedWednesday": "Not specified",
+      "rating": "-",
+      "reviewCount": 0,
+      "status": "needs_fix",
+      "issues": [
+        "Keyword-stuffed name ('Jewelry Store In Vrindavan | Sri Ji Emporium')",
+        "Missing phone number and complete opening hours",
+        "Locality listed as Raman Reiti instead of Gotam Nagar"
+      ]
+    },
+    {
+      "id": "youtube",
+      "platform": "YouTube",
+      "url": "https://m.youtube.com/@mayankagrawal627",
+      "listedName": "Sri Ji Emporium",
+      "listedCategory": "Channel",
+      "listedAddress": "-",
+      "listedPhone": "-",
+      "listedWednesday": "-",
+      "rating": "-",
+      "reviewCount": 0,
+      "status": "in_progress",
+      "issues": [
+        "Add store address, phone number, and Google Maps link to channel bio"
+      ]
+    }
+  ],
+  "auditItems": [
+    {
+      "id": "fix-wednesday",
+      "category": "Hours & NAP",
+      "priority": "high",
+      "title": "Set Wednesday hours to Closed on Google Business Profile",
+      "description": "Google currently shows Wednesday 4:00 PM – 8:00 PM. Update it to Closed to match actual shop timings and Justdial.",
+      "done": false
+    },
+    {
+      "id": "fix-address",
+      "category": "Hours & NAP",
+      "priority": "high",
+      "title": "Replace Plus Code address with clean street address",
+      "description": "Update 'HMJV+788, Bankebihari Loi - Bazar Path' to a consistent street address with landmark and pincode 281121.",
+      "done": false
+    },
+    {
+      "id": "fix-justdial-cat",
+      "category": "Directories",
+      "priority": "high",
+      "title": "Correct Justdial category to Artificial Jewellery / Jewelry Store",
+      "description": "Currently listed under Readymade Garment Retailers. Change it so customers searching for jewellery find you.",
+      "done": false
+    },
+    {
+      "id": "fix-idbf-name",
+      "category": "Directories",
+      "priority": "medium",
+      "title": "Clean up keyword-stuffed name on IDBF & add phone number",
+      "description": "Use exact business name 'Sri Ji Emporium' without 'Jewelry Store In Vrindavan |' prefix and include +91 99979 47888.",
+      "done": false
+    },
+    {
+      "id": "gmb-categories",
+      "category": "Profile Optimization",
+      "priority": "high",
+      "title": "Set primary category 'Jewelry store' & secondary 'Costume jewelry shop'",
+      "description": "Adding accurate secondary categories boosts local rankings for artificial jewellery and fashion accessories.",
+      "done": false
+    },
+    {
+      "id": "gmb-description",
+      "category": "Profile Optimization",
+      "priority": "medium",
+      "title": "Publish keyword-rich 750-char business description",
+      "description": "Highlight artificial jewellery, bridal sets, bangles, earrings, and your Vrindavan location near Bankebihari.",
+      "done": false
+    },
+    {
+      "id": "gmb-photos",
+      "category": "Visuals",
+      "priority": "high",
+      "title": "Upload 15+ fresh photos (storefront, signage, display, products)",
+      "description": "Clear storefront photo with visible shop name helps Google verification and increases customer walk-ins.",
+      "done": false
+    },
+    {
+      "id": "gmb-reviews-15",
+      "category": "Reviews",
+      "priority": "high",
+      "title": "Reach 15+ genuine Google reviews using WhatsApp follow-up",
+      "description": "You currently have 1 review (4.0★). Share the direct review link with happy walk-in customers after purchase.",
+      "done": false
+    },
+    {
+      "id": "gmb-products",
+      "category": "Catalog",
+      "priority": "medium",
+      "title": "Add top 10 artificial jewellery items to GMB Products",
+      "description": "List necklaces, bridal sets, jhumkas, bangles, and festive accessories with photos and price ranges.",
+      "done": false
+    },
+    {
+      "id": "gmb-posts",
+      "category": "Engagement",
+      "priority": "low",
+      "title": "Publish weekly GMB Update / Offer post",
+      "description": "Regular posts signal an active business to Google and highlight festive collections.",
+      "done": false
+    },
+    {
+      "id": "gmb-website",
+      "category": "Profile Optimization",
+      "priority": "low",
+      "title": "Link a free website or catalog link (or YouTube bio)",
+      "description": "Even a free Google Sites page, WhatsApp Business catalog, or GitHub Pages landing page adds trust.",
+      "done": false
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "platform": "Google",
+      "author": "Verified Google Customer",
+      "rating": 4,
+      "date": "Existing",
+      "comment": "Public snapshot shows 1 review rated 4/5 on Google Maps. Paste the full review text here to draft a custom reply.",
+      "reply": "",
+      "replied": false
+    },
+    {
+      "id": "rev-2",
+      "platform": "Justdial",
+      "author": "Justdial Reviewer",
+      "rating": 4.6,
+      "date": "Existing",
+      "comment": "Average rating of 4.6 based on existing Justdial listing.",
+      "reply": "",
+      "replied": false
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-1",
+      "title": "New Festive Artificial Jewellery Collection",
+      "type": "What's New",
+      "status": "draft",
+      "scheduledDate": "2026-12-28",
+      "caption": "Discover our latest collection of artificial jewellery, elegant jhumkas, kundan-style necklaces, and festive bangles at Sri Ji Emporium, Vrindavan! Visit us near Bankebihari Loi Bazar Path, Atkhamba Balliganj. Open Thu–Tue, 10 AM – 8:30 PM (Closed Wednesdays). Call/WhatsApp: +91 99979 47888."
+    },
+    {
+      "id": "post-2",
+      "title": "Bridal & Wedding Imitation Jewellery Sets",
+      "type": "Offer",
+      "status": "draft",
+      "scheduledDate": "2027-01-05",
+      "caption": "Shopping for a wedding or family function? Explore affordable bridal and party-wear imitation jewellery sets at Sri Ji Emporium, Gotam Nagar, Vrindavan. Stop by to see matching necklace, earring, and bangle sets in person!"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "name": "Bridal Artificial Jewellery Set",
+      "category": "Necklace Sets",
+      "priceRange": "₹799 – ₹2,999",
+      "description": "Complete bridal imitation necklace set with matching earrings and maang tikka. Ideal for weddings and receptions.",
+      "addedToGmb": false
+    },
+    {
+      "id": "prod-2",
+      "name": "Traditional Kundan & Pearl Jhumkas",
+      "category": "Earrings",
+      "priceRange": "₹199 – ₹699",
+      "description": "Lightweight festive jhumka earrings in gold-tone finish with pearl drops.",
+      "addedToGmb": false
+    },
+    {
+      "id": "prod-3",
+      "name": "Designer Bangles & Kada Set",
+      "category": "Bangles",
+      "priceRange": "₹249 – ₹999",
+      "description": "Stone-studded and traditional bangles suitable for daily wear and festive occasions.",
+      "addedToGmb": false
+    },
+    {
+      "id": "prod-4",
+      "name": "Temple & Antique Finish Haar",
+      "category": "Necklace Sets",
+      "priceRange": "₹599 – ₹1,899",
+      "description": "Classic antique gold-finish long necklace inspired by traditional designs.",
+      "addedToGmb": false
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Sri Ji Emporium (You)",
+      "rating": 4,
+      "reviews": 1,
+      "isYou": true,
+      "hoursNote": "Wed: Closed (fix on GMB)"
+    },
+    {
+      "name": "Shri Ji Jewellers",
+      "rating": 4.7,
+      "reviews": 49,
+      "isYou": false,
+      "hoursNote": "Athkhamba, Balli Ganj"
+    },
+    {
+      "name": "Radharaman Ji",
+      "rating": 4.9,
+      "reviews": 48,
+      "isYou": false,
+      "hoursNote": "Shahji Mandir Road"
+    },
+    {
+      "name": "Heera Jewellers",
+      "rating": 4.1,
+      "reviews": 29,
+      "isYou": false,
+      "hoursNote": "Loi Bazaar Road"
+    },
+    {
+      "name": "Gopal Das Ram Niwas Jewellers",
+      "rating": 5,
+      "reviews": 20,
+      "isYou": false,
+      "hoursNote": "Purana Shahar, Athkhamba"
+    },
+    {
+      "name": "Pankaj Jewellers",
+      "rating": 4.3,
+      "reviews": 18,
+      "isYou": false,
+      "hoursNote": "Loi Bazaar Road"
+    },
+    {
+      "name": "Ankur Jewellers",
+      "rating": 5,
+      "reviews": 5,
+      "isYou": false,
+      "hoursNote": "Pratap Bazar"
+    }
+  ]
+}
