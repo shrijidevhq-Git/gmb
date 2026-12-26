@@ -2,6 +2,7 @@ let state = null;
 
 const TAB_META = {
   overview: ['Overview', 'Google Business Profile health, local benchmark & action plan for Sri Ji Emporium.'],
+  suggestions: ['Suggestions & Update Profile', 'Smart recommendations with one-click apply and quick profile editing.'],
   profile: ['Business Profile (NAP)', 'Standardize your Name, Address, Phone, Hours (Closed Wednesdays) & Description.'],
   audit: ['Audit & Directories', 'Fix listing mismatches across Google Maps, Justdial, IDBF, and YouTube.'],
   reviews: ['Reviews & Replies', 'Track customer feedback, draft replies, and send WhatsApp review requests.'],
@@ -258,6 +259,214 @@ function renderOverview() {
       </div>`
     )
     .join('');
+}
+
+const RECOMMENDED_DESC =
+  'Sri Ji Emporium is a trusted jewelry store in Vrindavan near Bankebihari Loi Bazar Path and Atkhamba Balliganj, offering an extensive collection of artificial jewellery, imitation bridal and festive sets, bangles, earrings, kundan necklaces, and traditional accessories. Visit us in Gotam Nagar, Vrindavan (Mon–Tue & Thu–Sun, 10:00 AM – 8:30 PM; Closed Wednesdays) for quality designs at affordable prices. Call or WhatsApp +91 99979 47888.';
+
+const RECOMMENDED_CATS = ['Costume jewelry shop', 'Fashion accessories store', 'Gift shop'];
+const RECOMMENDED_STREET = 'Atkhamba Bazar, Balliganj, Near Bankebihari Loi Bazar Path, Gotam Nagar';
+
+function buildSuggestions() {
+  const p = state.profile;
+  const s = state.summary;
+  const wed = (p.hours || []).find((h) => h.day === 'Wednesday');
+  const desc = (p.description || '').trim();
+  const list = [];
+
+  list.push({
+    id: 'sug-wed',
+    priority: 'high',
+    title: 'Keep Wednesday Hours Set to Closed',
+    reason: 'Google Maps previously showed Wednesday 4:00 PM – 8:00 PM while Justdial shows Closed. Keeping it Closed avoids wasted customer trips.',
+    preview: 'Wednesday: Closed',
+    done: Boolean(wed && wed.closed),
+    actionLabel: 'Set Closed',
+    apply: (draft) => {
+      draft.hours = (draft.hours || []).map((h) => (h.day === 'Wednesday' ? { ...h, open: '', close: '', closed: true } : h));
+    },
+  });
+
+  const hasCleanAddr = p.address?.street && !/[A-Z0-9]{4}\+[A-Z0-9]{2,}/.test(p.address.street);
+  list.push({
+    id: 'sug-addr',
+    priority: 'high',
+    title: 'Use a Clean Street Address (No Plus Code)',
+    reason: 'Replacing Plus Code HMJV+788 with a clear street landmark and pincode 281121 improves local search trust.',
+    preview: `${RECOMMENDED_STREET}, Vrindavan 281121`,
+    done: Boolean(hasCleanAddr),
+    actionLabel: 'Use Clean Address',
+    apply: (draft) => {
+      draft.address = { ...draft.address, street: RECOMMENDED_STREET, city: 'Vrindavan', state: 'Uttar Pradesh', pincode: '281121' };
+    },
+  });
+
+  const existingCats = (p.secondaryCategories || []).map((c) => c.toLowerCase());
+  const missingCats = RECOMMENDED_CATS.filter((c) => !existingCats.includes(c.toLowerCase()));
+  list.push({
+    id: 'sug-cats',
+    priority: 'medium',
+    title: 'Add Secondary Artificial Jewellery Categories',
+    reason: 'Adding relevant secondary categories helps Sri Ji Emporium rank for costume jewellery, bangles, and gift searches.',
+    preview: RECOMMENDED_CATS.join(', '),
+    done: missingCats.length === 0,
+    actionLabel: 'Add Categories',
+    apply: (draft) => {
+      draft.secondaryCategories = Array.from(new Set([...(draft.secondaryCategories || []), ...RECOMMENDED_CATS]));
+    },
+  });
+
+  const descOk = desc.length >= 250 && /artificial jewellery/i.test(desc) && /vrindavan/i.test(desc) && /wednesday/i.test(desc);
+  list.push({
+    id: 'sug-desc',
+    priority: 'medium',
+    title: 'Optimize Business Description for Local SEO',
+    reason: 'Include keywords like artificial jewellery, bridal sets, Bankebihari, Gotam Nagar, Vrindavan, and Closed Wednesdays.',
+    preview: RECOMMENDED_DESC,
+    done: descOk,
+    actionLabel: 'Apply Description',
+    apply: (draft) => {
+      draft.description = RECOMMENDED_DESC;
+    },
+  });
+
+  const waDigits = String(p.whatsapp || '919997947888').replace(/\D/g, '') || '919997947888';
+  list.push({
+    id: 'sug-website',
+    priority: 'medium',
+    title: 'Add Free Website / WhatsApp Catalog Link',
+    reason: 'Your profile has no website link. Use a free WhatsApp chat/catalog link (or GitHub Pages) to boost customer inquiries.',
+    preview: `https://wa.me/${waDigits}`,
+    done: Boolean((p.website || '').trim()),
+    actionLabel: 'Use WhatsApp Link',
+    apply: (draft) => {
+      draft.website = `https://wa.me/${waDigits}`;
+    },
+  });
+
+  list.push({
+    id: 'sug-rev-link',
+    priority: 'high',
+    title: 'Add Your Google Review Short Link',
+    reason: 'Adding your direct g.page review link lets the WhatsApp Review Request Generator send customers straight to the 5-star review box.',
+    preview: 'Paste link in "Google Review Short Link" on the right →',
+    done: Boolean((p.reviewLink || '').trim()),
+    focusId: 'qp-review-link',
+    actionLabel: 'Add Link',
+  });
+
+  list.push({
+    id: 'sug-reviews',
+    priority: 'high',
+    title: 'Grow Google Reviews from 1 to 15+',
+    reason: `Nearby competitors have 18–49 reviews. You currently have ${s.googleReviewCount}. Send WhatsApp review requests after every sale.`,
+    preview: 'Open Reviews & Replies tab to copy your WhatsApp request message.',
+    done: s.googleReviewCount >= 15,
+    jumpTab: 'reviews',
+    actionLabel: 'Open Reviews',
+  });
+
+  list.push({
+    id: 'sug-content',
+    priority: 'low',
+    title: 'Publish More Jewellery Products & Posts',
+    reason: 'Listings with regular updates and artificial jewellery product photos earn more calls and direction requests.',
+    preview: `Currently ${s.productsOnGmb} products & ${s.publishedPosts} posts marked live.`,
+    done: s.productsOnGmb + s.publishedPosts >= 4,
+    jumpTab: 'content',
+    actionLabel: 'Manage Posts',
+  });
+
+  return list;
+}
+
+async function persistProfileDraft(draft, successMsg) {
+  const data = await api('/api/profile', { method: 'PUT', body: JSON.stringify(draft) });
+  state.profile = data.profile;
+  state.summary = data.summary;
+  renderSummary();
+  renderProfile();
+  renderSuggestions();
+  renderReviews();
+  toast(successMsg);
+}
+
+function renderQuickProfileForm() {
+  const p = state.profile;
+  document.getElementById('qp-name').value = p.name || '';
+  document.getElementById('qp-category').value = p.primaryCategory || '';
+  document.getElementById('qp-sec-categories').value = (p.secondaryCategories || []).join(', ');
+  document.getElementById('qp-phone').value = p.phone || '';
+  document.getElementById('qp-whatsapp').value = p.whatsapp || '';
+  document.getElementById('qp-street').value = p.address?.street || '';
+  document.getElementById('qp-pincode').value = p.address?.pincode || '';
+  const wed = (p.hours || []).find((h) => h.day === 'Wednesday');
+  document.getElementById('qp-wed-closed').checked = Boolean(wed && wed.closed);
+  document.getElementById('qp-website').value = p.website || '';
+  document.getElementById('qp-review-link').value = p.reviewLink || '';
+  document.getElementById('qp-description').value = p.description || '';
+  document.getElementById('qp-desc-count').textContent = `${(p.description || '').length} / 750 chars`;
+}
+
+function renderSuggestions() {
+  renderQuickProfileForm();
+  const items = buildSuggestions();
+  const pendingCount = items.filter((i) => !i.done).length;
+  document.getElementById('nav-suggestions').textContent = String(pendingCount);
+  document.getElementById('suggestions-badge').textContent = pendingCount ? `${pendingCount} pending` : 'All set ✓';
+
+  document.getElementById('suggestions-list').innerHTML = items
+    .map(
+      (s) => `
+      <div class="suggest-card ${s.done ? 'ok' : ''}">
+        <div class="suggest-head">
+          <div class="suggest-title">${s.done ? '✓ ' : ''}${escapeHtml(s.title)}</div>
+          <span class="badge ${s.done ? 'synced' : s.priority}">${s.done ? 'Done' : s.priority}</span>
+        </div>
+        <div class="suggest-reason">${escapeHtml(s.reason)}</div>
+        ${s.preview ? `<div class="suggest-preview">${escapeHtml(s.preview)}</div>` : ''}
+        ${
+          !s.done
+            ? `<div class="suggest-actions">
+                ${
+                  s.apply
+                    ? `<button type="button" class="btn btn-primary btn-sm sug-apply" data-id="${escapeHtml(s.id)}">${escapeHtml(s.actionLabel)}</button>`
+                    : s.focusId
+                    ? `<button type="button" class="btn btn-primary btn-sm sug-focus" data-focus="${escapeHtml(s.focusId)}">${escapeHtml(s.actionLabel)}</button>`
+                    : s.jumpTab
+                    ? `<button type="button" class="btn btn-ghost btn-sm sug-jump" data-jump="${escapeHtml(s.jumpTab)}">${escapeHtml(s.actionLabel)} →</button>`
+                    : ''
+                }
+              </div>`
+            : ''
+        }
+      </div>`
+    )
+    .join('');
+
+  document.querySelectorAll('.sug-apply').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const target = buildSuggestions().find((i) => i.id === btn.dataset.id);
+      if (!target?.apply) return;
+      const draft = JSON.parse(JSON.stringify(state.profile));
+      target.apply(draft);
+      await persistProfileDraft(draft, `Applied: ${target.title}`);
+    });
+  });
+
+  document.querySelectorAll('.sug-focus').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.focus);
+      if (input) {
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        input.focus();
+      }
+    });
+  });
+
+  document.querySelectorAll('.sug-jump').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.jump));
+  });
 }
 
 function renderProfile() {
@@ -558,6 +767,7 @@ async function init() {
   state = await api('/api/dashboard');
   renderSummary();
   renderOverview();
+  renderSuggestions();
   renderProfile();
   renderAudit();
   renderReviews();
@@ -565,6 +775,62 @@ async function init() {
 
   document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.querySelectorAll('[data-jump]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.jump)));
+
+  document.getElementById('qp-description').addEventListener('input', (e) => {
+    document.getElementById('qp-desc-count').textContent = `${e.target.value.length} / 750 chars`;
+  });
+
+  document.getElementById('apply-all-suggestions').addEventListener('click', async () => {
+    const items = buildSuggestions().filter((i) => !i.done && typeof i.apply === 'function');
+    if (!items.length) return toast('All quick fixes are already applied!');
+    const draft = JSON.parse(JSON.stringify(state.profile));
+    items.forEach((i) => i.apply(draft));
+    await persistProfileDraft(draft, `Applied ${items.length} quick fix${items.length === 1 ? '' : 'es'}!`);
+  });
+
+  document.getElementById('quick-profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const wedClosed = document.getElementById('qp-wed-closed').checked;
+    const hours = (state.profile.hours || []).map((h) =>
+      h.day === 'Wednesday'
+        ? { ...h, closed: wedClosed, open: wedClosed ? '' : h.open || '10:00', close: wedClosed ? '' : h.close || '20:30' }
+        : h
+    );
+    const payload = {
+      ...state.profile,
+      name: document.getElementById('qp-name').value.trim(),
+      primaryCategory: document.getElementById('qp-category').value.trim(),
+      secondaryCategories: document.getElementById('qp-sec-categories').value.split(',').map((s) => s.trim()).filter(Boolean),
+      phone: document.getElementById('qp-phone').value.trim(),
+      whatsapp: document.getElementById('qp-whatsapp').value.trim(),
+      address: {
+        ...state.profile.address,
+        street: document.getElementById('qp-street').value.trim(),
+        pincode: document.getElementById('qp-pincode').value.trim(),
+      },
+      website: document.getElementById('qp-website').value.trim(),
+      reviewLink: document.getElementById('qp-review-link').value.trim(),
+      description: document.getElementById('qp-description').value.trim(),
+      hours,
+    };
+    await persistProfileDraft(payload, 'Profile updated!');
+  });
+
+  document.querySelectorAll('[data-copy-field]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = state.profile;
+      const field = btn.dataset.copyField;
+      const map = {
+        name: p.name,
+        address: `${p.address.street}, ${p.address.city}, ${p.address.state} - ${p.address.pincode}`,
+        phone: p.phone,
+        hours: p.hours.map((h) => `${h.day}: ${h.closed ? 'Closed' : `${h.open}–${h.close}`}`).join('\n'),
+        description: p.description,
+      };
+      navigator.clipboard?.writeText(map[field] || '');
+      toast(`Copied ${field}!`);
+    });
+  });
 
   document.getElementById('prof-description').addEventListener('input', (e) => {
     document.getElementById('desc-count').textContent = `${e.target.value.length} / 750 chars`;
@@ -601,6 +867,7 @@ async function init() {
     state.profile = data.profile;
     state.summary = data.summary;
     renderProfile();
+    renderSuggestions();
     renderReviews();
     toast('Business profile saved!');
   });
