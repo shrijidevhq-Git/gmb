@@ -22,6 +22,10 @@
           <span>Overview</span>
           <span class="nav-pill" id="nav-score">--</span>
         </button>
+        <button class="nav-btn" data-tab="suggestions">
+          <span>Suggestions & Update</span>
+          <span class="nav-pill warn" id="nav-suggestions">--</span>
+        </button>
         <button class="nav-btn" data-tab="profile">
           <span>Business Profile</span>
         </button>
@@ -105,7 +109,7 @@
           <div class="card">
             <div class="card-head">
               <h3>Priority Fixes</h3>
-              <button class="link-btn" data-jump="audit">View all →</button>
+              <button class="link-btn" data-jump="suggestions">Open suggestions →</button>
             </div>
             <div id="priority-fixes" class="list-stack"></div>
           </div>
@@ -117,6 +121,112 @@
             </div>
             <div id="competitor-chart" class="bar-chart"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- SUGGESTIONS & UPDATE PROFILE -->
+      <section class="tab-panel" id="tab-suggestions">
+        <div class="card action-banner">
+          <div>
+            <h2>Smart Suggestions & Quick Profile Update</h2>
+            <p class="muted" style="margin:2px 0 0">Apply recommended fixes with one click or edit your profile directly below, then copy straight into Google Business Profile.</p>
+          </div>
+          <div class="banner-actions">
+            <button class="btn btn-primary" type="button" id="apply-all-suggestions">Apply All Quick Fixes</button>
+            <a class="btn btn-ghost" href="https://business.google.com/locations" target="_blank" rel="noopener">Open Google Business ↗</a>
+          </div>
+        </div>
+
+        <div class="two-col suggest-layout">
+          <div class="card">
+            <div class="card-head">
+              <h3>Recommended Suggestions</h3>
+              <span class="badge" id="suggestions-badge">0 pending</span>
+            </div>
+            <div id="suggestions-list" class="suggest-list"></div>
+          </div>
+
+          <form class="card form-card" id="quick-profile-form">
+            <div class="card-head">
+              <h3>Update Profile</h3>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Business Name</span>
+                <input type="text" id="qp-name" required />
+              </label>
+              <label class="field">
+                <span>Primary Category</span>
+                <input type="text" id="qp-category" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Secondary Categories (comma separated)</span>
+              <input type="text" id="qp-sec-categories" placeholder="Costume jewelry shop, Fashion accessories store" />
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Phone Number</span>
+                <input type="text" id="qp-phone" />
+              </label>
+              <label class="field">
+                <span>WhatsApp (digits with 91)</span>
+                <input type="text" id="qp-whatsapp" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Clean Street Address</span>
+              <input type="text" id="qp-street" />
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Pincode</span>
+                <input type="text" id="qp-pincode" />
+              </label>
+              <label class="field" style="justify-content:flex-end">
+                <span>Wednesday Hours</span>
+                <label class="inline-check">
+                  <input type="checkbox" id="qp-wed-closed" />
+                  <span>Closed on Wednesdays</span>
+                </label>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Website / WhatsApp Catalog URL</span>
+              <input type="url" id="qp-website" placeholder="https://wa.me/919997947888" />
+            </label>
+
+            <label class="field">
+              <span>Google Review Short Link</span>
+              <input type="url" id="qp-review-link" placeholder="https://g.page/r/..." />
+            </label>
+
+            <label class="field">
+              <span class="label-row">
+                <span>Business Description</span>
+                <small id="qp-desc-count">0 / 750 chars</small>
+              </span>
+              <textarea id="qp-description" rows="4" maxlength="750"></textarea>
+            </label>
+
+            <div class="copy-strip">
+              <span class="muted" style="margin:0;font-weight:600">Copy to paste on Google:</span>
+              <div class="copy-strip-btns">
+                <button class="btn btn-ghost btn-sm" type="button" data-copy-field="name">Name</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy-field="address">Address</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy-field="phone">Phone</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy-field="hours">Hours</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy-field="description">Description</button>
+              </div>
+            </div>
+          </form>
         </div>
       </section>
 
