@@ -242,8 +242,10 @@
       "rating": 4,
       "date": "Existing",
       "comment": "Public snapshot shows 1 review rated 4/5 on Google Maps. Paste the full review text here to draft a custom reply.",
-      "reply": "",
-      "replied": false
+      "reply": "Namaste! Thank you so much for visiting Sri Ji Emporium in Vrindavan and sharing your 4-star feedback. We look forward to welcoming you back soon to explore our newest artificial jewellery collections!",
+      "replied": false,
+      "authorized": false,
+      "approvalStatus": "awaiting_approval"
     },
     {
       "id": "rev-2",
@@ -253,10 +255,24 @@
       "date": "Existing",
       "comment": "Average rating of 4.6 based on existing Justdial listing.",
       "reply": "",
-      "replied": false
+      "replied": false,
+      "authorized": false,
+      "approvalStatus": "draft"
     }
   ],
   "posts": [
+    {
+      "id": "post-ny2027",
+      "title": "Happy New Year 2027 from Sri Ji Emporium!",
+      "type": "What's New",
+      "status": "awaiting_approval",
+      "authorized": false,
+      "scheduledDate": "2027-01-01",
+      "image": "./assets/new-year-2027.jpg",
+      "bannerTitle": "Happy New Year 2027",
+      "bannerSubtitle": "New Artificial Jewellery Collection",
+      "caption": "✨ Happy New Year 2027 from Sri Ji Emporium, Vrindavan! Step into the new year shining bright with our latest collection of artificial jewellery — bridal & festive kundan necklace sets, pearl jhumkas, designer bangles, and traditional accessories at affordable prices. Visit us at Atkhamba Bazar, Balliganj, near Bankebihari Loi Bazar Path, Gotam Nagar, Vrindavan. Open Mon–Tue & Thu–Sun, 10:00 AM – 8:30 PM (Closed Wednesdays). Call/WhatsApp: +91 99979 47888."
+    },
     {
       "id": "post-1",
       "title": "New Festive Artificial Jewellery Collection",
