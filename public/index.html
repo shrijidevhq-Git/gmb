@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Ji Emporium — GMB Manager</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SJ</div>
+        <div>
+          <div class="brand-name">Sri Ji Emporium</div>
+          <div class="brand-sub">Vrindavan · GMB Manager</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="overview">
+          <span>Overview</span>
+          <span class="nav-pill" id="nav-score">--</span>
+        </button>
+        <button class="nav-btn" data-tab="profile">
+          <span>Business Profile</span>
+        </button>
+        <button class="nav-btn" data-tab="audit">
+          <span>Audit & Directories</span>
+          <span class="nav-pill warn" id="nav-audit">--</span>
+        </button>
+        <button class="nav-btn" data-tab="reviews">
+          <span>Reviews & Replies</span>
+        </button>
+        <button class="nav-btn" data-tab="content">
+          <span>Posts & Products</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-dot"></div>
+        <span>Closed Wednesdays · Jewelry Store</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Overview</h1>
+          <p class="subtitle" id="page-subtitle">Google Business Profile health, local benchmark & action plan for Sri Ji Emporium.</p>
+        </div>
+        <button class="btn btn-primary" id="quick-copy-nap">Copy Clean NAP</button>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="hero-grid">
+          <div class="card score-card">
+            <div class="score-ring-wrap">
+              <svg viewBox="0 0 120 120" class="score-ring">
+                <circle cx="60" cy="60" r="52" class="ring-bg" />
+                <circle cx="60" cy="60" r="52" class="ring-fg" id="score-circle" />
+              </svg>
+              <div class="score-text">
+                <span id="health-score">0</span>
+                <small>/100</small>
+              </div>
+            </div>
+            <div>
+              <h2>Profile Health Score</h2>
+              <p class="muted">Based on audit tasks completed, directory consistency, Google reviews, and GMB posts/products.</p>
+              <div class="chip-row">
+                <span class="chip chip-gold">Jewelry Store</span>
+                <span class="chip chip-rose">Wed: Closed</span>
+                <span class="chip">Vrindavan 281121</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Google Rating</span>
+              <strong class="kpi-value" id="kpi-rating">4.0 ★</strong>
+              <span class="kpi-meta" id="kpi-reviews">1 review</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Audit Progress</span>
+              <strong class="kpi-value" id="kpi-audit">0 / 0</strong>
+              <span class="kpi-meta">tasks completed</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Directories Synced</span>
+              <strong class="kpi-value" id="kpi-dirs">0 / 4</strong>
+              <span class="kpi-meta">Google, JD, IDBF, YT</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">GMB Content</span>
+              <strong class="kpi-value" id="kpi-content">0</strong>
+              <span class="kpi-meta" id="kpi-content-meta">products & posts live</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Priority Fixes</h3>
+              <button class="link-btn" data-jump="audit">View all →</button>
+            </div>
+            <div id="priority-fixes" class="list-stack"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Vrindavan Local Benchmark</h3>
+              <span class="badge">Reviews</span>
+            </div>
+            <div id="competitor-chart" class="bar-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="two-col profile-layout">
+          <form class="card form-card" id="profile-form">
+            <div class="card-head">
+              <h3>Standardized Business Profile (NAP)</h3>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Business Name</span>
+                <input type="text" id="prof-name" required />
+              </label>
+              <label class="field">
+                <span>Primary Category</span>
+                <input type="text" id="prof-category" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Secondary Categories (comma separated)</span>
+              <input type="text" id="prof-sec-categories" />
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Phone Number</span>
+                <input type="text" id="prof-phone" />
+              </label>
+              <label class="field">
+                <span>WhatsApp (digits only, with 91)</span>
+                <input type="text" id="prof-whatsapp" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Clean Street Address</span>
+              <input type="text" id="prof-street" />
+            </label>
+
+            <div class="field-grid three">
+              <label class="field">
+                <span>City</span>
+                <input type="text" id="prof-city" />
+              </label>
+              <label class="field">
+                <span>State</span>
+                <input type="text" id="prof-state" />
+              </label>
+              <label class="field">
+                <span>Pincode</span>
+                <input type="text" id="prof-pincode" />
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Google Maps Plus Code</span>
+                <input type="text" id="prof-pluscode" />
+              </label>
+              <label class="field">
+                <span>Google Review Short Link</span>
+                <input type="url" id="prof-review-link" placeholder="https://g.page/r/..." />
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Website / Catalog URL</span>
+                <input type="url" id="prof-website" placeholder="https://..." />
+              </label>
+              <label class="field">
+                <span>YouTube Channel</span>
+                <input type="url" id="prof-youtube" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="label-row">
+                <span>Business Description</span>
+                <small id="desc-count">0 / 750 chars</small>
+              </span>
+              <textarea id="prof-description" rows="4" maxlength="750"></textarea>
+            </label>
+
+            <div>
+              <span class="field-label">Opening Hours</span>
+              <div id="hours-editor" class="hours-editor"></div>
+            </div>
+          </form>
+
+          <div class="card preview-card">
+            <div class="card-head">
+              <h3>Google Maps Preview</h3>
+              <button class="btn btn-ghost" type="button" id="copy-desc-btn">Copy Description</button>
+            </div>
+            <div class="gmb-preview">
+              <div class="gmb-banner">Sri Ji Emporium · Vrindavan</div>
+              <div class="gmb-body">
+                <h4 id="prev-name">Sri Ji Emporium</h4>
+                <div class="prev-rating">
+                  <strong id="prev-rating">4.0</strong>
+                  <span class="stars">★★★★☆</span>
+                  <span id="prev-count">(1)</span>
+                </div>
+                <div class="prev-cat" id="prev-cat">Jewelry store</div>
+                <hr />
+                <p><strong>Address:</strong> <span id="prev-addr"></span></p>
+                <p><strong>Phone:</strong> <span id="prev-phone"></span></p>
+                <p><strong>Wednesday:</strong> <span id="prev-wed" class="text-danger">Closed</span></p>
+                <p class="prev-desc" id="prev-desc"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIT & DIRECTORIES -->
+      <section class="tab-panel" id="tab-audit">
+        <div class="card">
+          <div class="card-head">
+            <h3>Directory Consistency Matrix</h3>
+            <span class="muted">Compare NAP & Wednesday hours across platforms</span>
+          </div>
+          <div class="dir-grid" id="directories-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>GMB Optimization Checklist</h3>
+            <span class="badge" id="audit-progress-badge">0% done</span>
+          </div>
+          <div id="audit-list" class="audit-list"></div>
+        </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section class="tab-panel" id="tab-reviews">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Add Customer Review</h3>
+            </div>
+            <form id="review-form" class="form-stack">
+              <div class="field-grid">
+                <label class="field">
+                  <span>Customer Name</span>
+                  <input type="text" id="rev-author" placeholder="e.g. Priya Sharma" required />
+                </label>
+                <label class="field">
+                  <span>Platform</span>
+                  <select id="rev-platform">
+                    <option value="Google">Google</option>
+                    <option value="Justdial">Justdial</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Rating (1–5)</span>
+                  <select id="rev-rating">
+                    <option value="5">5 Stars</option>
+                    <option value="4">4 Stars</option>
+                    <option value="3">3 Stars</option>
+                    <option value="2">2 Stars</option>
+                    <option value="1">1 Star</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Date</span>
+                  <input type="date" id="rev-date" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Review Text</span>
+                <textarea id="rev-comment" rows="3" placeholder="Paste customer review text..."></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary">Save Review</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>WhatsApp Review Request Generator</h3>
+              <button class="btn btn-ghost" id="copy-wa-btn">Copy Message</button>
+            </div>
+            <p class="muted">Send this to happy customers right after purchase to grow your Google reviews faster.</p>
+            <label class="field">
+              <span>Customer First Name (optional)</span>
+              <input type="text" id="wa-customer" placeholder="e.g. Radha" />
+            </label>
+            <textarea id="wa-message" rows="5" readonly></textarea>
+            <a id="wa-open-link" class="btn btn-primary" target="_blank" rel="noopener">Open in WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Reviews & Reply Tracker</h3>
+          </div>
+          <div id="reviews-list" class="reviews-list"></div>
+        </div>
+      </section>
+
+      <!-- CONTENT -->
+      <section class="tab-panel" id="tab-content">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Plan a GMB Post</h3>
+            </div>
+            <form id="post-form" class="form-stack">
+              <div class="field-grid">
+                <label class="field">
+                  <span>Post Title</span>
+                  <input type="text" id="post-title" placeholder="e.g. Festive Bangles Offer" required />
+                </label>
+                <label class="field">
+                  <span>Type</span>
+                  <select id="post-type">
+                    <option value="What's New">What's New</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Event">Event</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Scheduled Date</span>
+                <input type="date" id="post-date" />
+              </label>
+              <label class="field">
+                <span>Caption</span>
+                <textarea id="post-caption" rows="3" required placeholder="Write an engaging update for Vrindavan shoppers..."></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary">Add Post</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Add Jewellery Product for GMB</h3>
+            </div>
+            <form id="product-form" class="form-stack">
+              <div class="field-grid">
+                <label class="field">
+                  <span>Product Name</span>
+                  <input type="text" id="prod-name" placeholder="e.g. Polki Choker Set" required />
+                </label>
+                <label class="field">
+                  <span>Category</span>
+                  <input type="text" id="prod-category" value="Artificial Jewellery" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Price Range</span>
+                <input type="text" id="prod-price" placeholder="e.g. ₹499 – ₹1,299" />
+              </label>
+              <label class="field">
+                <span>Description</span>
+                <textarea id="prod-desc" rows="2" placeholder="Highlight finish, occasion, and style..."></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary">Add Product</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><h3>GMB Posts Queue</h3></div>
+            <div id="posts-list" class="list-stack"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>GMB Product Catalog</h3></div>
+            <div id="products-list" class="list-stack"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
