@@ -26,7 +26,7 @@ function escapeHtml(str) {
   }[c]));
 }
 
-const STORAGE_KEY = 'sriji_gmb_db_v4';
+const STORAGE_KEY = 'sriji_gmb_db_v5';
 let staticMode = false;
 
 function computeSummary(db) {
