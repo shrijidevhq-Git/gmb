@@ -406,10 +406,65 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(107, 29, 52,
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
+.action-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #fffdf9, #f8efe4);
+}
+.banner-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.suggest-layout { grid-template-columns: 1.05fr 1fr; align-items: start; }
+.suggest-list { display: flex; flex-direction: column; gap: 12px; }
+.suggest-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.suggest-card.ok { background: #faf8f5; border-color: #d6eadf; }
+.suggest-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.suggest-title { font-weight: 700; font-size: 14px; }
+.suggest-reason { font-size: 12.5px; color: var(--muted); }
+.suggest-preview {
+  font-size: 12px;
+  background: var(--surface-alt);
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.suggest-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.inline-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-weight: 500;
+  font-size: 13px;
+  background: #fff;
+  cursor: pointer;
+}
+.inline-check input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); }
+.copy-strip {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.copy-strip-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
 @media (max-width: 960px) {
   .app-shell { grid-template-columns: 1fr; }
   .sidebar { position: relative; height: auto; }
-  .hero-grid, .two-col, .profile-layout, .dir-grid, .field-grid, .field-grid.three { grid-template-columns: 1fr; }
+  .hero-grid, .two-col, .profile-layout, .suggest-layout, .dir-grid, .field-grid, .field-grid.three { grid-template-columns: 1fr; }
   .main { padding: 20px 16px 40px; }
   .bar-row { grid-template-columns: 120px 1fr 64px; }
 }
